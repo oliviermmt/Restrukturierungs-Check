@@ -1,0 +1,424 @@
+
+<h2 class="sr-only">Restrukturierungs-Readiness Check v2 – professionelles Tool für Industrieunternehmen</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{max-width:640px;margin:0 auto;padding:2rem 0;font-family:Georgia,'Times New Roman',serif}
+.header{border-bottom:1px solid var(--color-border-tertiary);padding-bottom:1.5rem;margin-bottom:2rem}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-tertiary);font-family:var(--font-sans);margin-bottom:.5rem}
+.title{font-size:22px;font-weight:400;color:var(--color-text-primary);line-height:1.3;margin-bottom:.4rem}
+.subtitle{font-size:14px;color:var(--color-text-secondary);font-family:var(--font-sans);line-height:1.6}
+.prog-wrap{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.prog-bg{flex:1;height:2px;background:var(--color-border-tertiary)}
+.prog-fill{height:2px;background:#1D9E75;transition:width .5s ease}
+.prog-txt{font-size:12px;color:var(--color-text-tertiary);font-family:var(--font-sans);white-space:nowrap}
+.step{display:none}
+.step.active{display:block}
+.q-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary);font-family:var(--font-sans);margin-bottom:.75rem}
+.q-text{font-size:19px;font-weight:400;color:var(--color-text-primary);line-height:1.4;margin-bottom:.4rem}
+.q-hint{font-size:13px;color:var(--color-text-secondary);font-family:var(--font-sans);margin-bottom:1.5rem;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);cursor:pointer;transition:all .15s;background:var(--color-background-primary)}
+.opt:hover{border-color:var(--color-border-secondary);background:var(--color-background-secondary)}
+.opt.sel{border-color:#1D9E75;background:#f0faf6}
+.opt-dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--color-border-secondary);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.opt.sel .opt-dot{border-color:#1D9E75;background:#1D9E75}
+.opt.sel .opt-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.opt-main{font-size:14px;font-weight:500;color:var(--color-text-primary);font-family:var(--font-sans);margin-bottom:2px}
+.opt-sub{font-size:12px;color:var(--color-text-secondary);font-family:var(--font-sans);line-height:1.4}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.75rem;padding-top:1.5rem;border-top:0.5px solid var(--color-border-tertiary)}
+.btn-back{font-size:13px;color:var(--color-text-tertiary);cursor:pointer;background:none;border:none;font-family:var(--font-sans);padding:0}
+.btn-back:hover{color:var(--color-text-secondary)}
+.btn-next{font-size:13px;font-weight:500;color:#085041;background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:var(--border-radius-md);padding:10px 22px;cursor:pointer;font-family:var(--font-sans);letter-spacing:.01em}
+.btn-next:disabled{opacity:.35;cursor:not-allowed}
+.btn-next:not(:disabled):hover{background:#c8eddf}
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:1.5rem}
+.branch-card{padding:14px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);cursor:pointer;text-align:center;transition:all .15s;background:var(--color-background-primary)}
+.branch-card:hover{border-color:var(--color-border-secondary);background:var(--color-background-secondary)}
+.branch-card.sel{border-color:#1D9E75;background:#f0faf6}
+.branch-icon{font-size:20px;margin-bottom:6px}
+.branch-name{font-size:13px;font-weight:500;color:var(--color-text-primary);font-family:var(--font-sans)}
+.branch-sub{font-size:11px;color:var(--color-text-secondary);font-family:var(--font-sans);margin-top:2px}
+.result{display:none;padding-top:.5rem}
+.res-header{padding-bottom:1.5rem;margin-bottom:1.5rem;border-bottom:1px solid var(--color-border-tertiary)}
+.res-eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-tertiary);font-family:var(--font-sans);margin-bottom:.5rem}
+.res-score-row{display:flex;align-items:baseline;gap:12px;margin-bottom:.5rem}
+.res-score{font-size:48px;font-weight:400;line-height:1}
+.res-verdict{font-size:16px;font-weight:500;font-family:var(--font-sans)}
+.res-date{font-size:12px;color:var(--color-text-tertiary);font-family:var(--font-sans);margin-top:.25rem}
+.idw-badge{display:inline-flex;align-items:center;gap:6px;margin-top:.75rem;padding:5px 10px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-secondary);font-family:var(--font-sans)}
+.section-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary);font-family:var(--font-sans);margin-bottom:1rem;margin-top:1.75rem}
+.dim-list{display:flex;flex-direction:column;gap:10px}
+.dim-row{display:flex;align-items:center;gap:12px}
+.dim-name{font-size:13px;color:var(--color-text-secondary);font-family:var(--font-sans);width:140px;flex-shrink:0}
+.dim-track{flex:1;height:3px;background:var(--color-border-tertiary);border-radius:2px}
+.dim-fill{height:3px;border-radius:2px;transition:width .7s ease}
+.dim-val{font-size:13px;font-weight:500;font-family:var(--font-sans);width:36px;text-align:right;flex-shrink:0}
+.findings-list{display:flex;flex-direction:column;gap:8px;margin-top:1rem}
+.finding{padding:12px 16px;border-left:2px solid;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
+.finding .f-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-sans);margin-bottom:4px}
+.finding .f-text{font-size:13px;font-family:var(--font-sans);line-height:1.5}
+.finding.red{border-color:#E24B4A;background:#FCEBEB}.finding.red .f-label{color:#A32D2D}.finding.red .f-text{color:#791F1F}
+.finding.amber{border-color:#EF9F27;background:#FAEEDA}.finding.amber .f-label{color:#854F0B}.finding.amber .f-text{color:#633806}
+.finding.green{border-color:#639922;background:#EAF3DE}.finding.green .f-label{color:#3B6D11}.finding.green .f-text{color:#27500A}
+.disclaimer{margin-top:1.5rem;padding:12px 16px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-sans);line-height:1.6}
+.btn-pdf{width:100%;margin-top:1.25rem;padding:13px;font-size:14px;font-weight:500;background:#085041;color:#fff;border:none;border-radius:var(--border-radius-md);cursor:pointer;font-family:var(--font-sans);letter-spacing:.01em}
+.btn-pdf:hover{background:#04342C}
+.contact-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:12px 16px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md)}
+.contact-row span{font-size:13px;color:var(--color-text-secondary);font-family:var(--font-sans)}
+.contact-row a{font-size:13px;color:#1D9E75;font-family:var(--font-sans);text-decoration:none;font-weight:500}
+</style>
+
+<div class="w">
+  <div class="header">
+    <div class="eyebrow">Diagnostik-Tool · Industrieunternehmen</div>
+    <div class="title">Restrukturierungs-Readiness Check</div>
+    <div class="subtitle">Orientiert an IDW S6-Kriterien · 9 Fragen · ca. 4 Minuten · inkl. PDF-Report</div>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-bg"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+    <div class="prog-txt" id="prog-txt">0 / 9</div>
+  </div>
+
+  <div class="step active" id="s0">
+    <div class="q-label">Einstieg</div>
+    <div class="q-text">In welcher Branche ist Ihr Unternehmen tätig?</div>
+    <div class="q-hint">Die Bewertung wird anhand branchenspezifischer Benchmarks kalibriert.</div>
+    <div class="branch-grid" id="branch-grid">
+      <div class="branch-card" onclick="setBranch('Automobilzulieferung','auto')"><div class="branch-icon" style="font-size:20px">&#9881;</div><div class="branch-name">Automobil­zulieferung</div><div class="branch-sub">OEM, Tier 1/2</div></div>
+      <div class="branch-card" onclick="setBranch('Maschinenbau','mach')"><div class="branch-icon" style="font-size:20px">&#128295;</div><div class="branch-name">Maschinen­bau</div><div class="branch-sub">Anlagen, Sonder­maschinen</div></div>
+      <div class="branch-card" onclick="setBranch('Chemie / Werkstoffe','chem')"><div class="branch-icon" style="font-size:20px">&#128167;</div><div class="branch-name">Chemie / Werk­stoffe</div><div class="branch-sub">Spezial­chemie, Kunststoff</div></div>
+      <div class="branch-card" onclick="setBranch('Konsumgüter / Handel','cons')"><div class="branch-icon" style="font-size:20px">&#128230;</div><div class="branch-name">Konsumgüter / Handel</div><div class="branch-sub">B2C, Retail</div></div>
+      <div class="branch-card" onclick="setBranch('Sonstige Industrie','other')"><div class="branch-icon" style="font-size:20px">&#127981;</div><div class="branch-name">Sonstige Industrie</div><div class="branch-sub">Andere Branchen</div></div>
+    </div>
+    <div class="nav"><span></span><button class="btn-next" id="n0" disabled onclick="next(0)">Weiter →</button></div>
+  </div>
+
+  <div class="step" id="s1">
+    <div class="q-label">Dimension 1 · Liquidität</div>
+    <div class="q-text">Wie viele Wochen reicht Ihre aktuelle Liquidität ohne neue Einnahmen?</div>
+    <div class="q-hint">Freie Liquidität geteilt durch durchschnittliche wöchentliche Auszahlungen.</div>
+    <div class="opts">
+      <div class="opt" onclick="sel(this,1,3)"><div class="opt-dot"></div><div><div class="opt-main">Mehr als 20 Wochen</div><div class="opt-sub">Solider Puffer – keine akute Gefährdung</div></div></div>
+      <div class="opt" onclick="sel(this,1,2)"><div class="opt-dot"></div><div><div class="opt-main">12 – 20 Wochen</div><div class="opt-sub">Ausreichend, aber aktive Steuerung notwendig</div></div></div>
+      <div class="opt" onclick="sel(this,1,1)"><div class="opt-dot"></div><div><div class="opt-main">6 – 12 Wochen</div><div class="opt-sub">Kritischer Bereich – Finanzierungslücken in Sicht</div></div></div>
+      <div class="opt" onclick="sel(this,1,0)"><div class="opt-dot"></div><div><div class="opt-main">Weniger als 6 Wochen</div><div class="opt-sub">Akute Zahlungsunfähigkeit droht</div></div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="back(1)">← Zurück</button><button class="btn-next" id="n1" disabled onclick="next(1)">Weiter →</button></div>
+  </div>
+
+  <div class="step" id="s2">
+    <div class="q-label">Dimension 2 · Ertragslage</div>
+    <div class="q-text">Wie hat sich Ihr EBIT in den letzten 12 Monaten entwickelt?</div>
+    <div class="q-hint">Betriebsergebnis vor Zinsen und Steuern, bereinigt um Einmaleffekte.</div>
+    <div class="opts">
+      <div class="opt" onclick="sel(this,2,3)"><div class="opt-dot"></div><div><div class="opt-main">Positiv und stabil oder wachsend</div><div class="opt-sub">Keine strukturelle Ertragsproblematik</div></div></div>
+      <div class="opt" onclick="sel(this,2,2)"><div class="opt-dot"></div><div><div class="opt-main">Positiv aber rückläufig (–20 bis 0%)</div><div class="opt-sub">Trendwende erforderlich</div></div></div>
+      <div class="opt" onclick="sel(this,2,1)"><div class="opt-dot"></div><div><div class="opt-main">Negativ, aber recovery-fähig</div><div class="opt-sub">Strukturelles Defizit erkennbar</div></div></div>
+      <div class="opt" onclick="sel(this,2,0)"><div class="opt-dot"></div><div><div class="opt-main">Stark negativ – kein Pfad zur Ertragsnormalisierung</div><div class="opt-sub">Nachhaltige Ertragsfähigkeit fraglich</div></div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="back(2)">← Zurück</button><button class="btn-next" id="n2" disabled onclick="next(2)">Weiter →</button></div>
+  </div>
+
+  <div class="step" id="s3">
+    <div class="q-label">Dimension 3 · Umsatzentwicklung</div>
+    <div class="q-text">Wie hat sich Ihr Umsatz in den letzten 12 Monaten entwickelt?</div>
+    <div class="q-hint">Im Vergleich zum Vorjahreszeitraum, organisch bereinigt.</div>
+    <div class="opts">
+      <div class="opt" onclick="sel(this,3,3)"><div class="opt-dot"></div><div><div class="opt-main">Wachstum (&gt; +3%)</div><div class="opt-sub">Nachfrageseitig stabil</div></div></div>
+      <div class="opt" onclick="sel(this,3,2)"><div class="opt-dot"></div><div><div class="opt-main">Stagnation (–3% bis +3%)</div><div class="opt-sub">Marktdruck erkennbar</div></div></div>
+      <div class="opt" onclick="sel(this,3,1)"><div class="opt-dot"></div><div><div class="opt-main">Rückgang (–3% bis –15%)</div><div class="opt-sub">Marktanteile oder Volumen verloren</div></div></div>
+      <div class="opt" onclick="sel(this,3,0)"><div class="opt-dot"></div><div><div class="opt-main">Starker Rückgang (&gt; –15%)</div><div class="opt-sub">Struktureller Nachfrageeinbruch</div></div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="back(3)">← Zurück</button><button class="btn-next" id="n3" disabled onclick="next(3)">Weiter →</button></div>
+  </div>
+
+  <div class="step" id="s4">
+    <div class="q-label">Dimension 4 · Verschuldung</div>
+    <div class="q-text">Wie hoch ist Ihr Net Debt / EBITDA-Verhältnis?</div>
+    <div class="q-hint">Nettoverschuldung geteilt durch EBITDA. Branchenüblich sind 2–3x für Industrieunternehmen.</div>
+    <div class="opts">
+      <div class="opt" onclick="sel(this,4,3)"><div class="opt-dot"></div><div><div class="opt-main">Unter 2x</div><div class="opt-sub">Konservative Kapitalstruktur – hohe Flexibilität</div></div></div>
+      <div class="opt" onclick="sel(this,4,2)"><div class="opt-dot"></div><div><div class="opt-main">2x – 4x</div><div class="opt-sub">Branchenüblich – Covenants im Blick behalten</div></div></div>
+      <div class="opt" onclick="sel(this,4,1)"><div class="opt-dot"></div><div><div class="opt-main">4x – 6x</div><div class="opt-sub">Erhöhtes Risiko – Covenant-Bruch möglich</div></div></div>
+      <div class="opt" onclick="sel(this,4,0)"><div class="opt-dot"></div><div><div class="opt-main">Über 6x oder nicht messbar</div><div class="opt-sub">Kritische Verschuldung – Gläubigergespräche erforderlich</div></div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="back(4)">← Zurück</button><button class="btn-next" id="n4" disabled onclick="next(4)">Weiter →</button></div>
+  </div>
+
+  <div class="step" id="s5">
+    <div class="q-label">Dimension 5 · Operative Effizienz</div>
+    <div class="q-text">Wie transparent und steuerbar sind Ihre Kernprozesse?</div>
+    <div class="q-hint">Produktion, Einkauf, Logistik – Verfügbarkeit von KPIs und Reaktionsfähigkeit.</div>
+    <div class="opts">
+      <div class="opt" onclick="sel(this,5,3)"><div class="opt-dot"></div><div><div class="opt-main">Vollständig transparent – KPIs in Echtzeit verfügbar</div><div class="opt-sub">Abweichungen werden schnell erkannt und adressiert</div></div></div>
+      <div class="opt" onclick="sel(this,5,2)"><div class="opt-dot"></div><div><div class="opt-main">Überwiegend steuerbar – bekannte Schwachstellen</div><div class="opt-sub">Manuelle Eingriffe regelmäßig notwendig</div></div></div>
+      <div class="opt" onclick="sel(this,5,1)"><div class="opt-dot"></div><div><div class="opt-main">Geringe Transparenz – reaktives Management</div><div class="opt-sub">Probleme werden oft zu spät erkannt</div></div></div>
+      <div class="opt" onclick="sel(this,5,0)"><div class="opt-dot"></div><div><div class="opt-main">Keine belastbare Prozesskontrolle</div><div class="opt-sub">Operatives Management weitgehend unkontrolliert</div></div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="back(5)">← Zurück</button><button class="btn-next" id="n5" disabled onclick="next(5)">Weiter →</button></div>
+  </div>
+
+  <div class="step" id="s6">
+    <div class="q-label">Dimension 6 · Führung & Organisation</div>
+    <div class="q-text">Wie ist die Handlungsfähigkeit des Managements?</div>
+    <div class="q-hint">Entscheidungsgeschwindigkeit, Kohärenz, Krisenresilienz des Führungsteams.</div>
+    <div class="opts">
+      <div class="opt" onclick="sel(this,6,3)"><div class="opt-dot"></div><div><div class="opt-main">Starkes, erfahrenes Team – schnelle Entscheidungen</div><div class="opt-sub">Krisenerfahrung vorhanden</div></div></div>
+      <div class="opt" onclick="sel(this,6,2)"><div class="opt-dot"></div><div><div class="opt-main">Solide, aber überlastet oder teilweise unerfahren</div><div class="opt-sub">Kapazitätsgrenzen erkennbar</div></div></div>
+      <div class="opt" onclick="sel(this,6,1)"><div class="opt-dot"></div><div><div class="opt-main">Führungsvakuum oder interne Konflikte</div><div class="opt-sub">Entscheidungslähmung in kritischen Situationen</div></div></div>
+      <div class="opt" onclick="sel(this,6,0)"><div class="opt-dot"></div><div><div class="opt-main">Management nicht handlungsfähig</div><div class="opt-sub">Externe Führung oder Interim-Management erforderlich</div></div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="back(6)">← Zurück</button><button class="btn-next" id="n6" disabled onclick="next(6)">Weiter →</button></div>
+  </div>
+
+  <div class="step" id="s7">
+    <div class="q-label">Dimension 7 · Markt & Wettbewerb</div>
+    <div class="q-text">Wie ist Ihre Wettbewerbsposition im Kernmarkt?</div>
+    <div class="q-hint">Marktanteilsentwicklung, Preisdurchsetzungsfähigkeit, Kundenbindung.</div>
+    <div class="opts">
+      <div class="opt" onclick="sel(this,7,3)"><div class="opt-dot"></div><div><div class="opt-main">Starke, verteidigungsfähige Position</div><div class="opt-sub">Preissetzungsmacht und loyale Kundenbasis</div></div></div>
+      <div class="opt" onclick="sel(this,7,2)"><div class="opt-dot"></div><div><div class="opt-main">Solide Position unter Druck</div><div class="opt-sub">Wettbewerber gewinnen Anteile</div></div></div>
+      <div class="opt" onclick="sel(this,7,1)"><div class="opt-dot"></div><div><div class="opt-main">Rückläufige Position – Differenzierung fehlt</div><div class="opt-sub">Preisdruck hoch, Kundenverluste erkennbar</div></div></div>
+      <div class="opt" onclick="sel(this,7,0)"><div class="opt-dot"></div><div><div class="opt-main">Position nicht mehr verteidigbar</div><div class="opt-sub">Strategische Neuausrichtung oder Exit erforderlich</div></div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="back(7)">← Zurück</button><button class="btn-next" id="n7" disabled onclick="next(7)">Weiter →</button></div>
+  </div>
+
+  <div class="step" id="s8">
+    <div class="q-label">Dimension 8 · Planungsqualität</div>
+    <div class="q-text">Wie belastbar ist Ihre integrierte Unternehmensplanung?</div>
+    <div class="q-hint">GuV-, Bilanz- und Liquiditätsplanung als integriertes Modell (IDW S6 Anforderung).</div>
+    <div class="opts">
+      <div class="opt" onclick="sel(this,8,3)"><div class="opt-dot"></div><div><div class="opt-main">Integrierte Planung vorhanden – geringe Forecast-Abweichungen</div><div class="opt-sub">GuV, Bilanz und Liquidität konsistent geplant</div></div></div>
+      <div class="opt" onclick="sel(this,8,2)"><div class="opt-dot"></div><div><div class="opt-main">Planung vorhanden, aber nicht integriert</div><div class="opt-sub">Teilbereiche isoliert, hohe Abweichungen</div></div></div>
+      <div class="opt" onclick="sel(this,8,1)"><div class="opt-dot"></div><div><div class="opt-main">Nur operative Planung – keine Mittelfristperspektive</div><div class="opt-sub">Keine szenariobasierte Steuerung</div></div></div>
+      <div class="opt" onclick="sel(this,8,0)"><div class="opt-dot"></div><div><div class="opt-main">Keine belastbare Planung</div><div class="opt-sub">IDW S6-Anforderungen nicht erfüllbar</div></div></div>
+    </div>
+    <div class="nav"><button class="btn-back" onclick="back(8)">← Zurück</button><button class="btn-next" id="n8" disabled onclick="analyse()">Analyse erstellen →</button></div>
+  </div>
+
+  <div class="result" id="result">
+    <div class="res-header">
+      <div class="res-eyebrow">Ergebnis · <span id="res-branche"></span></div>
+      <div class="res-score-row">
+        <div class="res-score" id="res-score"></div>
+        <div class="res-verdict" id="res-verdict"></div>
+      </div>
+      <div class="res-date" id="res-date"></div>
+      <div class="idw-badge">Analyse orientiert an IDW S6 – Sanierungsgutachten-Standard</div>
+    </div>
+
+    <div class="section-label">Dimensionen im Überblick</div>
+    <div class="dim-list" id="dim-list"></div>
+
+    <div class="section-label">Kritische Handlungsfelder</div>
+    <div class="findings-list" id="findings"></div>
+
+    <div class="disclaimer">Dieser Check dient der ersten strukturierten Selbsteinschätzung und ersetzt keine professionelle Restrukturierungsberatung oder ein IDW S6-Gutachten. Die Ergebnisse basieren auf Selbstauskunft und sind nicht geprüft.</div>
+    <button class="btn-pdf" onclick="dlPDF()">PDF-Report herunterladen</button>
+    <div class="contact-row">
+      <span>Fragen zu Ihren Ergebnissen?</span>
+      <a href="#" onclick="sendPrompt('Ich habe den Restrukturierungs-Readiness Check ausgefüllt und möchte die Ergebnisse besprechen.')">Beratungsgespräch anfragen →</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const ans = new Array(9).fill(null);
+const dims = ['Liquidität','Ertragslage','Umsatzentwicklung','Verschuldung','Operative Effizienz','Führung & Organisation','Markt & Wettbewerb','Planungsqualität'];
+const weights = [0.22,0.20,0.14,0.14,0.12,0.08,0.06,0.04];
+let branche = '', brancheKey = '';
+
+function setBranch(name, key) {
+  branche = name; brancheKey = key;
+  document.querySelectorAll('.branch-card').forEach(c => c.classList.remove('sel'));
+  event.currentTarget.classList.add('sel');
+  document.getElementById('n0').disabled = false;
+}
+
+function sel(el, step, val) {
+  el.closest('.opts').querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  ans[step] = val;
+  document.getElementById('n'+step).disabled = false;
+}
+
+function next(step) {
+  document.getElementById('s'+step).classList.remove('active');
+  document.getElementById('s'+(step+1)).classList.add('active');
+  const pct = Math.round((step+1)/9*100);
+  document.getElementById('prog').style.width = pct+'%';
+  document.getElementById('prog-txt').textContent = (step+1)+' / 9';
+}
+
+function back(step) {
+  document.getElementById('s'+step).classList.remove('active');
+  document.getElementById('s'+(step-1)).classList.add('active');
+  const pct = Math.round((step-1)/9*100);
+  document.getElementById('prog').style.width = pct+'%';
+  document.getElementById('prog-txt').textContent = (step-1)+' / 9';
+}
+
+function getC(score) {
+  if (score >= 68) return {fill:'#639922',text:'#3B6D11',cls:'green',verdict:'Stabil – kein akuter Restrukturierungsbedarf'};
+  if (score >= 38) return {fill:'#EF9F27',text:'#633806',cls:'amber',verdict:'Handlungsbedarf – präventive Maßnahmen empfohlen'};
+  return {fill:'#E24B4A',text:'#791F1F',cls:'red',verdict:'Kritisch – sofortige Restrukturierung erforderlich'};
+}
+
+function analyse() {
+  document.getElementById('s8').classList.remove('active');
+  document.getElementById('prog').style.width = '100%';
+  document.getElementById('prog-txt').textContent = '9 / 9';
+
+  let total = 0;
+  weights.forEach((w,i) => { total += (ans[i+1]/3)*w; });
+  const score = Math.round(total * 100);
+  const c = getC(score);
+
+  document.getElementById('res-branche').textContent = branche;
+  document.getElementById('res-score').textContent = score+'/100';
+  document.getElementById('res-score').style.color = c.text;
+  document.getElementById('res-verdict').textContent = c.verdict;
+  document.getElementById('res-verdict').style.color = c.text;
+  document.getElementById('res-date').textContent = 'Erstellt am '+new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'});
+
+  const dl = document.getElementById('dim-list');
+  dl.innerHTML = '';
+  dims.forEach((d,i) => {
+    const pct = Math.round((ans[i+1]/3)*100);
+    const dc = getC(pct);
+    dl.innerHTML += `<div class="dim-row"><div class="dim-name">${d}</div><div class="dim-track"><div class="dim-fill" style="width:${pct}%;background:${dc.fill}"></div></div><div class="dim-val" style="color:${dc.text}">${pct}</div></div>`;
+  });
+
+  const msgs = [
+    ['Liquidität',['Freie Liquidität unter 6 Wochen: Sofortige Liquiditätssicherung und Gespräch mit Hausbank einleiten.','Liquiditätspuffer knapp: Rolling-Forecast-Modell (13-Wochen-Cash-Flow) aufbauen.','Liquidität ausreichend, aber aktive Steuerung beibehalten.','Liquiditätssituation solide.']],
+    ['Ertragslage',['Nachhaltige Ertragsfähigkeit nicht gegeben: Sanierungskonzept nach IDW S6 erforderlich.','Strukturelles Defizit: Ergebnisverbesserungsprogramm mit konkreten Maßnahmen und Meilensteinen aufsetzen.','Ertrag rückläufig: Ursachenanalyse und Gegensteuern vor weiterer Erosion.','Ertragslage stabil.']],
+    ['Umsatzentwicklung',['Starker Umsatzeinbruch: Kundenverluste analysieren und Portfolioentscheidungen treffen.','Umsatzrückgang: Vertriebs- und Pricing-Strategie überprüfen.','Stagnation: Marktdynamik beobachten, Wachstumsinitiativen prüfen.','Umsatzentwicklung positiv.']],
+    ['Verschuldung',['Kritische Verschuldung: Gläubigergespräche und ggf. Debt-Restructuring einleiten.','Hohe Verschuldung: Covenant-Einhaltung sicherstellen, Refinanzierungsoptionen prüfen.','Verschuldung moderat: Covenants im Quartalszyklus monitoren.','Verschuldung konservativ – finanzielle Flexibilität hoch.']],
+    ['Operative Effizienz',['Prozesskontrolle fehlt: Sofortige Einführung operativer KPIs und Reporting-Strukturen.','Geringe Transparenz: Wertstromanalyse und KPI-Systematik einführen.','Bekannte Schwächen gezielt adressieren.','Prozesse effizient und transparent.']],
+    ['Führung & Organisation',['Management nicht handlungsfähig: Interim-Management oder externe Unterstützung sofort einbeziehen.','Führungsvakuum: Klare Verantwortlichkeiten und Entscheidungsstrukturen definieren.','Führungskapazitäten stärken und Überlastung reduzieren.','Starkes Managementteam vorhanden.']],
+    ['Markt & Wettbewerb',['Marktposition nicht haltbar: Strategische Neuausrichtung oder Portfoliobereinigung erforderlich.','Rückläufige Position: Differenzierungsstrategie und Investitionsprioritäten überprüfen.','Wettbewerbsdruck managen: Kundenbindung stärken.','Marktposition stark und verteidigungsfähig.']],
+    ['Planungsqualität',['Integrierte Planung fehlt: IDW S6-konforme Unternehmensplanung aufbauen – Voraussetzung für Sanierungsfähigkeit.','Keine Mittelfristperspektive: Szenariobasierte Planung einführen.','Planungsintegration verbessern: GuV, Bilanz und Liquidität konsolidieren.','Planungsqualität hoch – IDW S6-konform.']]
+  ];
+
+  const sorted = dims.map((d,i)=>({i,v:ans[i+1]})).sort((a,b)=>a.v-b.v).slice(0,3);
+  const fl = document.getElementById('findings');
+  fl.innerHTML = '';
+  sorted.forEach(({i,v}) => {
+    const dc = getC(Math.round((v/3)*100));
+    fl.innerHTML += `<div class="finding ${dc.cls}"><div class="f-label">${dims[i]}</div><div class="f-text">${msgs[i][1][3-v]}</div></div>`;
+  });
+
+  document.getElementById('result').style.display = 'block';
+  setTimeout(()=>document.getElementById('result').scrollIntoView({behavior:'smooth'}),100);
+}
+
+function dlPDF() {
+  const {jsPDF} = window.jspdf;
+  const doc = new jsPDF();
+  let y = 22;
+  const lm = 20, rm = 190;
+
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(9);
+  doc.setTextColor(150,150,150);
+  doc.text('RESTRUKTURIERUNGS-READINESS CHECK · '+branche.toUpperCase(), lm, y);
+  y += 7;
+
+  doc.setDrawColor(220,220,220);
+  doc.line(lm, y, rm, y);
+  y += 9;
+
+  let total = 0;
+  weights.forEach((w,i)=>{ total += (ans[i+1]/3)*w; });
+  const score = Math.round(total*100);
+  const c = getC(score);
+
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(28);
+  const rgb = score >= 68 ? [99,153,34] : score >= 38 ? [186,117,23] : [226,75,74];
+  doc.setTextColor(...rgb);
+  doc.text(score+'/100', lm, y);
+
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(11);
+  doc.setTextColor(80,80,80);
+  doc.text(c.verdict, lm, y+8);
+  y += 20;
+
+  doc.setFontSize(8);
+  doc.setTextColor(150,150,150);
+  doc.text('Erstellt am '+new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'long',year:'numeric'})+' · Orientiert an IDW S6', lm, y);
+  y += 10;
+
+  doc.setDrawColor(220,220,220);
+  doc.line(lm, y, rm, y);
+  y += 9;
+
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(10);
+  doc.setTextColor(100,100,100);
+  doc.text('DIMENSIONEN', lm, y);
+  y += 7;
+
+  const msgs = [
+    ['Liquidität',['Freie Liquidität unter 6 Wochen: Sofortige Liquiditätssicherung einleiten.','Liquiditätspuffer knapp: 13-Wochen-Cash-Flow-Modell aufbauen.','Liquidität ausreichend, aktive Steuerung beibehalten.','Liquiditätssituation solide.']],
+    ['Ertragslage',['Nachhaltige Ertragsfähigkeit nicht gegeben: IDW S6-Sanierungskonzept erforderlich.','Strukturelles Defizit: Ergebnisverbesserungsprogramm aufsetzen.','Ertrag rückläufig: Ursachenanalyse einleiten.','Ertragslage stabil.']],
+    ['Umsatzentwicklung',['Starker Umsatzeinbruch: Portfolioentscheidungen treffen.','Umsatzrückgang: Vertriebs- und Pricing-Strategie überprüfen.','Stagnation: Wachstumsinitiativen prüfen.','Umsatzentwicklung positiv.']],
+    ['Verschuldung',['Kritische Verschuldung: Gläubigergespräche einleiten.','Hohe Verschuldung: Covenant-Einhaltung sicherstellen.','Verschuldung moderat: Covenants monitoren.','Verschuldung konservativ.']],
+    ['Operative Effizienz',['Prozesskontrolle fehlt: KPIs und Reporting sofort einführen.','Geringe Transparenz: Wertstromanalyse einführen.','Bekannte Schwächen adressieren.','Prozesse effizient.']],
+    ['Führung',['Nicht handlungsfähig: Interim-Management einbeziehen.','Führungsvakuum: Verantwortlichkeiten klären.','Kapazitäten stärken.','Starkes Team vorhanden.']],
+    ['Markt & Wettbewerb',['Marktposition nicht haltbar: Neuausrichtung erforderlich.','Rückläufige Position: Differenzierungsstrategie prüfen.','Wettbewerbsdruck managen.','Marktposition stark.']],
+    ['Planungsqualität',['Integrierte Planung fehlt: IDW S6-konforme Planung aufbauen.','Keine Mittelfristperspektive: Szenarioplanung einführen.','Planungsintegration verbessern.','Planungsqualität hoch.']]
+  ];
+
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(10);
+  dims.forEach((d,i) => {
+    const pct = Math.round((ans[i+1]/3)*100);
+    const dc = getC(pct);
+    const rgb2 = pct >= 68 ? [99,153,34] : pct >= 38 ? [186,117,23] : [226,75,74];
+    doc.setTextColor(60,60,60);
+    doc.text(d, lm, y);
+    doc.setTextColor(...rgb2);
+    doc.text(pct+'/100', 140, y);
+    y += 6.5;
+  });
+
+  y += 6;
+  doc.setDrawColor(220,220,220);
+  doc.line(lm, y, rm, y);
+  y += 9;
+
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(10);
+  doc.setTextColor(100,100,100);
+  doc.text('KRITISCHE HANDLUNGSFELDER', lm, y);
+  y += 7;
+
+  const sorted = dims.map((d,i)=>({i,v:ans[i+1]})).sort((a,b)=>a.v-b.v).slice(0,3);
+  doc.setFont('helvetica','normal');
+  doc.setFontSize(10);
+  sorted.forEach(({i,v}) => {
+    doc.setTextColor(60,60,60);
+    const txt = msgs[i][0]+': '+msgs[i][1][3-v];
+    const lines = doc.splitTextToSize(txt, 170);
+    doc.text(lines, lm, y);
+    y += lines.length * 6 + 4;
+  });
+
+  y += 8;
+  doc.setDrawColor(220,220,220);
+  doc.line(lm, y, rm, y);
+  y += 7;
+  doc.setFont('helvetica','italic');
+  doc.setFontSize(8);
+  doc.setTextColor(160,160,160);
+  const disc = 'Dieser Check dient der ersten strukturierten Selbsteinschätzung und ersetzt keine professionelle Restrukturierungsberatung oder ein IDW S6-Gutachten.';
+  doc.text(doc.splitTextToSize(disc, 170), lm, y);
+
+  doc.save('restrukturierungs-readiness-check.pdf');
+}
+</script>
